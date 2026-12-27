@@ -104,7 +104,7 @@ fn is_client(pid: u32) -> bool {
         .ok()
         .and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()))
         .unwrap_or_default();
-    if (argv0.ends_with("/wowb.exe") || argv0 == "wowb.exe") && exe.starts_with("wine") {
+        if (argv0.ends_with("/wow.exe") || argv0.ends_with("/wowb.exe")) && exe.starts_with("wine") {
         return true;
     }
     let exes: Vec<String> = crate::games::known_exes().iter().map(|e| format!("/{}", e.to_lowercase())).collect();
