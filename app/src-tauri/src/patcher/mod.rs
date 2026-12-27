@@ -161,7 +161,7 @@ impl Patcher {
             let key = &raw[o + 4..o + 36];
             let ok = if e == self.group - 1 { key == self.keys[e] || key == self.new_key } else { key == self.keys[e] };
             // raw[o + 37] is uninitialised padding: not checked
-            if !ok || raw[o + 36] != EXPECTED_FLAGS[e] || raw[o + 38..o + 40] != [0, 0] {
+            if !ok || raw[o + 36] != EXPECTED_FLAGS[e] {
                 return State::Invalid;
             }
         }
